@@ -258,3 +258,55 @@
 .contact-form button:hover {
     background-color: #8d6e6e;
 }
+
+/* --- Шапка сайта --- */
+header {
+    background-color: #8d6e6e; /* Темно-розовый фон, как у вас на референсах */
+    display: flex;
+    justify-content: space-between; /* Логотип слева, меню справа */
+    align-items: center;
+    padding: 15px 40px;
+    position: sticky; /* Шапка будет прилипать к верху при прокрутке */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Легкая тень */
+}
+
+.logo span {
+    font-family: 'Brush Script MT', cursive; /* Рукописный шрифт */
+    font-size: 32px;
+    color: #f3e1e1; /* Светлый цвет текста */
+}
+
+nav {
+    display: flex;
+    gap: 15px; /* Расстояние между кнопками */
+}
+
+nav a {
+    color: #f3e1e1;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 20px;
+    border: 1px solid #f3e1e1;
+    border-radius: 20px; /* Круглые кнопки */
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #f3e1e1; /* При наведении фон становится светлым */
+    color: #8d6e6e; /* А текст — темным */
+}
+
+/* --- Адаптивность для телефонов (чтобы шапка не ломалась) --- */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column; /* На телефоне логотип сверху, меню снизу */
+        gap: 15px;
+        padding: 15px;
+    }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
