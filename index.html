@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyphantria — иллюстратор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Hyphantria</div>
+        <nav>
+            <a href="#profile">профиль</a>
+            <a href="#services">услуги</a>
+            <a href="#portfolio">портфолио</a>
+            <a href="#contact">связь</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ПРОФИЛЬ -->
+        <section id="profile" class="section">
+            <h1>Профиль</h1>
+            <div class="profile-info">
+                <div class="profile-left">
+                    <div class="avatar">
+                        <img id="avatarPreview" src="images/avatar.jpg" alt="Hyphantria">
+                    </div>
+                    <h2 class="nickname">Hyphantria</h2>
+                </div>
+
+                <div class="profile-right">
+                    <div class="about card">
+                        <h3>ЧЕМ ЗАНИМАЮСЬ</h3>
+                        <p><strong>Иллюстратор аниме-персонажей</strong></p>
+                        <p>Создаю образы по текстовому описанию или визуальному мудборду: от внешности и одежды до характера и настроения героя.</p>
+                        <p>Работаю в портретах, полном росте и сюжетных иллюстрациях с фоном. Делаю чиби-версии, V-Tube-модели под Live2D и 3D-модели.</p>
+                    </div>
+
+                    <div class="education card">
+                        <h3>ОБРАЗОВАНИЕ</h3>
+                        <p><strong>РГПУ им. Герцена</strong></p>
+                        <p>Информационные системы и технологии</p>
+                        <p>Профиль: информационные технологии в дизайне</p>
+                    </div>
+
+                    <div class="skills card">
+                        <h3>НАВЫКИ</h3>
+                        <ul class="skills-list">
+                            <li>Photoshop</li>
+                            <li>Clip Studio</li>
+                            <li>Illustrator</li>
+                            <li>Figma</li>
+                            <li>Cinema 4D</li>
+                            <li>Blender</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- УСЛУГИ -->
+        <section id="services" class="section">
+            <h1>Услуги и стоимость</h1>
+
+            <div class="services-grid">
+                <!-- Карточка 1 -->
+                <div class="service-card price-card" data-tier="portrait">
+                    <p class="service-type">Базовый</p>
+                    <h2 data-field="title">Портрет</h2>
+                    <p class="service-desc" data-field="subtitle">Крупный план, один персонаж</p>
+                    <div class="tags">
+                        <button class="mode-btn is-active" data-mode="standard" type="button">Стандарт</button>
+                        <button class="mode-btn" data-mode="chibi" type="button">Чиби</button>
+                    </div>
+                    <p class="price" data-field="price">3 000 ₽</p>
+                    <p class="price-note" data-field="note">Фиксированная цена</p>
+                    <ul data-field="features">
+                        <li>Арт по плечи</li>
+                        <li>Арт по пояс</li>
+                        <li>Простой фон</li>
+                        <li>Срок: от X дней</li>
+                        <li>Правки бесплатно: X раз</li>
+                    </ul>
+                    <button class="select-service-btn" data-service-name="Базовый — Портрет (Стандарт)" type="button">Выбрать</button>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="service-card price-card" data-tier="character">
+                    <p class="service-type">Расширенный</p>
+                    <h2 data-field="title">Персонаж</h2>
+                    <p class="service-desc" data-field="subtitle">Полный рост, детализация</p>
+                    <div class="tags">
+                        <button class="mode-btn is-active" data-mode="standard" type="button">Стандарт</button>
+                        <button class="mode-btn" data-mode="chibi" type="button">Чиби</button>
+                    </div>
+                    <p class="price" data-field="price">6 000 ₽</p>
+                    <p class="price-note" data-field="note">Фиксированная цена</p>
+                    <ul data-field="features">
+                        <li>Арт в полный рост</li>
+                        <li>Детализация одежды и снаряжения</li>
+                        <li>Простой фон</li>
+                        <li>Срок: от X дней</li>
+                        <li>Правки бесплатно: X раз</li>
+                    </ul>
+                    <button class="select-service-btn" data-service-name="Расширенный — Персонаж (Стандарт)" type="button">Выбрать</button>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="service-card price-card" data-tier="illustration">
+                    <p class="service-type">Проектный</p>
+                    <h2 data-field="title">Иллюстрация</h2>
+                    <p class="service-desc" data-field="subtitle">Персонаж + фон</p>
+                    <div class="tags">
+                        <button class="mode-btn is-active" data-mode="standard" type="button">Стандарт</button>
+                        <button class="mode-btn" data-mode="chibi" type="button">Чиби</button>
+                    </div>
+                    <p class="price" data-field="price">от 9 000 ₽</p>
+                    <p class="price-note" data-field="note">Рассчитывается индивидуально</p>
+                    <ul data-field="features">
+                        <li>Проработанный фон</li>
+                        <li>До 2-ух персонажей</li>
+                        <li>Композиция под сюжет</li>
+                        <li>Срок и правки обсуждаются</li>
+                    </ul>
+                    <button class="select-service-btn" data-service-name="Проектный — Иллюстрация (Стандарт)" type="button">Выбрать</button>
+                </div>
+
+                <!-- Карточка 4 -->
+                <div class="service-card price-card" data-tier="vtube">
+                    <p class="service-type">Модель</p>
+                    <h2 data-field="title">V-tube</h2>
+                    <p class="service-desc" data-field="subtitle">Скульпт / моделинг</p>
+                    <div class="tags">
+                        <button class="mode-btn is-active" data-mode="vtube2d" type="button">V-tube</button>
+                        <button class="mode-btn" data-mode="model3d" type="button">3D</button>
+                    </div>
+                    <p class="price" data-field="price">от 100 000 ₽</p>
+                    <p class="price-note" data-field="note">Рассчитывается индивидуально</p>
+                    <ul data-field="features">
+                        <li>PSD с нарезкой по слоям</li>
+                        <li>Проработка эмоций и жестов</li>
+                        <li>Подготовка под риггинг</li>
+                        <li>Срок и правки обсуждаются</li>
+                    </ul>
+                    <button class="select-service-btn" data-service-name="Модель — V-tube (Live2D)" type="button">Выбрать</button>
+                </div>
+            </div>
+
+            <!-- ДОП. МОДУЛИ -->
+            <div class="additional-modules">
+                <h3>Дополнительные модули</h3>
+                <div class="module card">
+                    <h4>Типографика</h4>
+                    <p>Интеграция текста в композицию, шрифтовое решение под задачу.</p>
+                    <button class="add-module-btn" data-module="Типографика" type="button">Добавить</button>
+                </div>
+                <div class="module card">
+                    <h4>Цвет и композиция</h4>
+                    <p>Консультация по палитре, построению кадра, редактированию существующего визуала.</p>
+                    <button class="add-module-btn" data-module="Цвет и композиция" type="button">Добавить</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПОРТФОЛИО -->
+        <section id="portfolio" class="section">
+            <h1>Портфолио</h1>
+
+            <div class="portfolio-filters">
+                <button class="filter-btn is-active" data-filter="all" type="button">Все</button>
+                <button class="filter-btn" data-filter="chibi" type="button">Чиби</button>
+                <button class="filter-btn" data-filter="character" type="button">Персонажи</button>
+                <button class="filter-btn" data-filter="illustration" type="button">Иллюстрации</button>
+            </div>
+
+            <div class="portfolio-carousel">
+                <button class="carousel-btn carousel-prev" type="button" aria-label="Назад">‹</button>
+
+                <div class="carousel-viewport">
+                    <div class="gallery" id="gallery">
+                        <!-- 1. Иллюстрация -->
+                        <div class="work-slot" data-category="illustration">
+                            <div class="work-frame">
+                                <img src="images/work-1.jpg" alt="Иллюстрация 1">
+                            </div>
+                        </div>
+
+                        <!-- 2. Иллюстрация -->
+                        <div class="work-slot" data-category="illustration">
+                            <div class="work-frame">
+                                <img src="images/work-2.jpg" alt="Иллюстрация 2">
+                            </div>
+                        </div>
+
+                        <!-- 3. Персонаж -->
+                        <div class="work-slot" data-category="character">
+                            <div class="work-frame">
+                                <img src="images/work-3.jpg" alt="Персонаж 3">
+                            </div>
+                        </div>
+
+                        <!-- 4. Персонаж -->
+                        <div class="work-slot" data-category="character">
+                            <div class="work-frame">
+                                <img src="images/work-4.jpg" alt="Персонаж 4">
+                            </div>
+                        </div>
+
+                        <!-- 5. Чиби -->
+                        <div class="work-slot" data-category="chibi">
+                            <div class="work-frame">
+                                <img src="images/work-5.jpg" alt="Чиби 5">
+                            </div>
+                        </div>
+
+                        <!-- 6. Персонаж -->
+                        <div class="work-slot" data-category="character">
+                            <div class="work-frame">
+                                <img src="images/work-6.jpg" alt="Персонаж 6">
+                            </div>
+                        </div>
+
+                        <!-- 7. Персонаж -->
+                        <div class="work-slot" data-category="character">
+                            <div class="work-frame">
+                                <img src="images/work-7.jpg" alt="Персонаж 7">
+                            </div>
+                        </div>
+
+                        <!-- 8. Чиби (аватар) -->
+                        <div class="work-slot" data-category="chibi">
+                            <div class="work-frame">
+                                <img src="images/avatar.jpg" alt="Чиби-ангел">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn carousel-next" type="button" aria-label="Вперёд">›</button>
+            </div>
+        </section>
+
+        <!-- СВЯЗЬ -->
+        <section id="contact" class="section">
+            <h1>Связь</h1>
+            <div class="contact-wrapper">
+                <div class="contact-info card">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li>
+                            <strong>Telegram:</strong>
+                            <button class="copy-btn" data-copy="@doku_ringo" type="button">@doku_ringo</button>
+                        </li>
+                        <li>
+                            <strong>Email:</strong>
+                            <button class="copy-btn" data-copy="hyphantriaa@gmail.com" type="button">hyphantriaa@gmail.com</button>
+                        </li>
+                        <li>
+                            <strong>Телефон:</strong>
+                            <button class="copy-btn" data-copy="+79816834040" type="button">+7 (981) 683-40-40</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="contact-form card">
+                    <h3>Быстрая связь</h3>
+                    <form id="orderForm">
+                        <input id="clientName" type="text" placeholder="Имя или ник" required>
+                        <input id="clientContact" type="text" placeholder="Telegram / почта" required>
+                        <textarea id="orderDetails" placeholder="Что хотите заказать?"></textarea>
+                        <button type="submit">Отправить</button>
+                    </form>
+                    <p id="formStatus" class="form-status"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ЛАЙТБОКС -->
+    <dialog id="lightbox" class="lightbox">
+        <button id="lightboxClose" class="lightbox-close" type="button">×</button>
+        <img id="lightboxImg" alt="">
+        <p id="lightboxCaption"></p>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
