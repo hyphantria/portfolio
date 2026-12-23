@@ -2,20 +2,32 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <!-- Адаптивность: ширина страницы = ширине экрана -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Заголовок вкладки -->
   <title>Hyphantria — иллюстратор аниме-персонажей</title>
+
+  <!-- Описание для поисковиков (SEO) -->
   <meta name="description" content="Hyphantria — иллюстратор аниме-персонажей. Портреты, полный рост, чиби, сюжетные иллюстрации, V-tube и 3D-модели.">
+
+  <!-- Иконка сайта (favicon) -->
   <link rel="icon" type="image/png" href="images/favicon/favicon-96x96.png">
+
+  <!-- Подключение стилей -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- ===== ШАПКА ===== -->
   <header class="header">
     <div class="header__logo">Hyphantria</div>
 
+    <!-- Бургер для мобильных; aria-атрибуты для доступности -->
     <button class="header__burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
       <span></span><span></span><span></span>
     </button>
 
+    <!-- Навигация по якорям к секциям -->
     <nav class="header__nav" id="mainNav" aria-label="Основная навигация">
       <a href="#profile">профиль</a>
       <a href="#services">услуги</a>
@@ -25,11 +37,13 @@
   </header>
 
   <main>
-    <!-- HERO + ПРОФИЛЬ -->
+    <!-- ===== ПРОФИЛЬ ===== -->
     <section id="profile" class="section section--profile">
+      <!-- Один h1 на всю страницу -->
       <h1 class="section__title section__title--main">Hyphantria — иллюстратор аниме-персонажей</h1>
 
       <div class="profile-info">
+        <!-- Левая колонка: аватар и ник -->
         <div class="profile-left">
           <div class="avatar">
             <img id="avatarPreview" src="images/avatar.jpg" alt="Чиби-ангел с сердечками в глазах — аватар Hyphantria">
@@ -37,6 +51,7 @@
           <h2 class="nickname">Hyphantria</h2>
         </div>
 
+        <!-- Правая колонка: карточки о себе, образовании, навыках -->
         <div class="profile-right">
           <article class="card about">
             <h3>Чем занимаюсь</h3>
@@ -67,16 +82,18 @@
       </div>
     </section>
 
-    <!-- УСЛУГИ -->
+    <!-- ===== УСЛУГИ ===== -->
     <section id="services" class="section">
       <h2 class="section__title">Услуги и стоимость</h2>
 
+      <!-- Карточки услуг: data-tier/data-field/data-mode используются в JS -->
       <div class="services-grid">
         <article class="service-card price-card" data-tier="portrait">
           <p class="service-type">Базовый</p>
           <h3 data-field="title">Портрет</h3>
           <p class="service-desc" data-field="subtitle">Крупный план, один персонаж</p>
           <div class="tags">
+            <!-- Переключатель Стандарт / Чиби -->
             <button class="mode-btn is-active" data-mode="standard" type="button">Стандарт</button>
             <button class="mode-btn" data-mode="chibi" type="button">Чиби</button>
           </div>
@@ -89,6 +106,7 @@
             <li>Срок: от X дней</li>
             <li>Правки бесплатно: X раз</li>
           </ul>
+          <!-- Название тарифа попадает в форму по клику -->
           <button class="select-service-btn" data-service-name="Базовый — Портрет (Стандарт)" type="button">Выбрать</button>
         </article>
 
@@ -136,6 +154,7 @@
           <h3 data-field="title">V-tube</h3>
           <p class="service-desc" data-field="subtitle">Скульпт / моделинг</p>
           <div class="tags">
+            <!-- При переключении JS меняет заголовок на "3D-модель" -->
             <button class="mode-btn is-active" data-mode="vtube2d" type="button">V-tube</button>
             <button class="mode-btn" data-mode="model3d" type="button">3D</button>
           </div>
@@ -151,6 +170,7 @@
         </article>
       </div>
 
+      <!-- Доп. модули: кнопка с data-module добавляет строку в форму -->
       <div class="additional-modules">
         <h3>Дополнительные модули</h3>
         <article class="module card">
@@ -166,10 +186,11 @@
       </div>
     </section>
 
-    <!-- ПОРТФОЛИО -->
+    <!-- ===== ПОРТФОЛИО ===== -->
     <section id="portfolio" class="section">
       <h2 class="section__title">Портфолио</h2>
 
+      <!-- Фильтры: data-filter совпадает с data-category карточек -->
       <div class="portfolio-filters" role="group" aria-label="Фильтр работ">
         <button class="filter-btn is-active" data-filter="all" type="button">Все</button>
         <button class="filter-btn" data-filter="chibi" type="button">Чиби</button>
@@ -177,11 +198,14 @@
         <button class="filter-btn" data-filter="illustration" type="button">Иллюстрации</button>
       </div>
 
+      <!-- Карусель: стрелка — окно — стрелка -->
       <div class="portfolio-carousel">
         <button class="carousel-btn carousel-prev" type="button" aria-label="Предыдущие работы">‹</button>
 
+        <!-- Окно, за которое карточки не выходят -->
         <div class="carousel-viewport">
           <div class="gallery" id="gallery">
+            <!-- Каждая работа — article с категорией; клик по img открывает лайтбокс -->
             <article class="work-slot" data-category="illustration">
               <div class="work-frame"><img src="images/work-1.jpg" alt="Иллюстрация 1 — сцена с красным зонтом"></div>
             </article>
@@ -213,10 +237,11 @@
       </div>
     </section>
 
-    <!-- СВЯЗЬ -->
+    <!-- ===== СВЯЗЬ ===== -->
     <section id="contact" class="section">
       <h2 class="section__title">Связь</h2>
       <div class="contact-wrapper">
+        <!-- Контакты: клик по тексту копирует (data-copy) -->
         <article class="contact-info card">
           <h3>Контакты</h3>
           <ul>
@@ -235,6 +260,7 @@
           </ul>
         </article>
 
+        <!-- Форма: label связан с полем через for/id; novalidate — валидация в JS -->
         <article class="contact-form card">
           <h3>Быстрая связь</h3>
           <form id="orderForm" novalidate>
@@ -249,23 +275,27 @@
 
             <button type="submit">Отправить</button>
           </form>
+          <!-- Сюда JS пишет сообщение после отправки -->
           <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
         </article>
       </div>
     </section>
   </main>
 
+  <!-- Подвал сайта -->
   <footer class="footer">
     <p>© 2026 Hyphantria. Портфолио иллюстратора.</p>
   </footer>
 
-  <!-- ЛАЙТБОКС -->
+  <!-- ===== ЛАЙТБОКС ===== -->
+  <!-- <dialog> открывается методом showModal() из JS -->
   <dialog id="lightbox" class="lightbox" aria-label="Просмотр работы">
     <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Закрыть">×</button>
     <img id="lightboxImg" alt="">
     <p id="lightboxCaption"></p>
   </dialog>
 
+  <!-- GSAP для анимаций, затем основной скрипт -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="script.js"></script>
 </body>

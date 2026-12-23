@@ -1,6 +1,10 @@
 "use strict";
 
+// Запускаем код, когда HTML полностью загружен
 document.addEventListener("DOMContentLoaded", () => {
+
+  // ===== ДАННЫЕ ДЛЯ ТАРИФОВ =====
+  // Объект со всеми вариантами: карточка → режим → текст/цена/фичи
   const TIER_MODES = {
     portrait: {
       standard: {
@@ -116,7 +120,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // ----- Бургер-меню -----
+  // ===== БУРГЕР-МЕНЮ =====
+  // Клик по бургеру открывает/закрывает навигацию; клик по ссылке закрывает
   function initBurger() {
     const burger = document.getElementById("burgerBtn");
     const nav = document.getElementById("mainNav");
@@ -135,7 +140,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ----- Переключатели тарифов -----
+  // ===== ПЕРЕКЛЮЧАТЕЛИ ТАРИФОВ =====
+  // При клике на Стандарт/Чиби берём данные из TIER_MODES и подменяем текст в карточке
   function initPricing() {
     document.querySelectorAll(".price-card").forEach((card) => {
       const tierKey = card.dataset.tier;
@@ -148,26 +154,32 @@ document.addEventListener("DOMContentLoaded", () => {
           const data = TIER_MODES[tierKey]?.[modeKey];
           if (!data) return;
 
+          // Подсветка активной кнопки
           buttons.forEach((b) => b.classList.remove("is-active"));
           btn.classList.add("is-active");
 
+          // Меняем заголовок (например, V-tube ↔ 3D-модель)
           const titleEl = card.querySelector('[data-field="title"]');
           if (titleEl && data.title) titleEl.textContent = data.title;
 
+          // Подставляем остальные поля
           card.querySelector('[data-field="subtitle"]').textContent = data.subtitle;
           card.querySelector('[data-field="price"]').textContent = data.price;
           card.querySelector('[data-field="note"]').textContent = data.note;
 
+          // Пересобираем список фич
           const listEl = card.querySelector('[data-field="features"]');
           listEl.innerHTML = data.features.map((item) => `<li>${item}</li>`).join("");
 
+          // Запоминаем название тарифа для кнопки «Выбрать»
           if (selectBtn) selectBtn.dataset.serviceName = data.label;
         });
       });
     });
   }
 
-  // ----- Форма заказа -----
+  // ===== ФОРМА ЗАКАЗА =====
+  // Кнопка «Выбрать» добавляет строку с тарифом в textarea и скроллит к форме
   function initOrderForm() {
     const orderDetails = document.getElementById("orderDetails");
     const contactSection = document.getElementById("contact");
@@ -184,6 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
+    // Кнопка «Добавить» у модулей добавляет строку, если её ещё нет
     document.querySelectorAll(".add-module-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (!orderDetails || !contactSection) return;
@@ -199,7 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ----- Портфолио: фильтры + карусель по одной + лайтбокс -----
+  // ===== ПОРТФОЛИО: ФИЛЬТРЫ + КАРУСЕЛЬ + ЛАЙТБОКС =====
   function initPortfolio() {
     const filterButtons = document.querySelectorAll(".filter-btn");
     const workSlots = Array.from(document.querySelectorAll(".work-slot"));
@@ -210,13 +223,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxClose = document.getElementById("lightboxClose");
 
-    const PER_PAGE = 3;
-    let currentIndex = 0;
+    const PER_PAGE = 3;   // сколько карточек видно в окне
+    let currentIndex = 0; // индекс первой видимой карточки
 
+    // Карточки, которые не скрыты фильтром
     function getVisibleSlots() {
       return workSlots.filter((slot) => !slot.classList.contains("is-hidden"));
     }
 
+    // Пересчёт сдвига карусели; animate=false — без анимации
     function renderPage(animate = true) {
       if (!gallery) return;
 
@@ -226,6 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (currentIndex > maxIndex) currentIndex = maxIndex;
       if (currentIndex < 0) currentIndex = 0;
 
+      // Шаг = ширина карточки + gap
       const firstSlot = visible[0] || workSlots[0];
       let step = 0;
 
@@ -237,6 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const offset = currentIndex * step;
 
+      // Сдвиг через GSAP, если он подключён; иначе через transform
       if (window.gsap) {
         gsap.to(gallery, {
           x: -offset,
@@ -248,10 +265,12 @@ document.addEventListener("DOMContentLoaded", () => {
         gallery.style.transform = `translateX(-${offset}px)`;
       }
 
+      // Неактивные стрелки на краях
       if (prevBtn) prevBtn.disabled = currentIndex === 0;
       if (nextBtn) nextBtn.disabled = currentIndex >= maxIndex;
     }
 
+    // Применение фильтра: скрываем несовпадающие категории
     function applyFilter(filter) {
       workSlots.forEach((slot) => {
         const match = filter === "all" || slot.dataset.category === filter;
@@ -266,6 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       requestAnimationFrame(() => renderPage(false));
 
+      // Запоминаем выбранный фильтр (localStorage, если доступен)
       try {
         localStorage.setItem("portfolioFilter", filter);
       } catch (_) {
@@ -273,6 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    // Делегирование: один обработчик на контейнер фильтров
     const filtersWrap = document.querySelector(".portfolio-filters");
     if (filtersWrap) {
       filtersWrap.addEventListener("click", (e) => {
@@ -284,6 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    // Восстановление фильтра при загрузке
     try {
       const saved = localStorage.getItem("portfolioFilter");
       if (saved) {
@@ -302,6 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderPage(false);
     }
 
+    // Стрелки карусели: шаг на одну карточку
     if (prevBtn) {
       prevBtn.addEventListener("click", () => {
         currentIndex -= 1;
@@ -316,8 +339,10 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    // Пересчёт при изменении размера окна
     window.addEventListener("resize", () => renderPage(false));
 
+    // Делегирование клика по картинкам → открываем лайтбокс
     if (gallery && lightbox) {
       gallery.addEventListener("click", (e) => {
         const frame = e.target.closest(".work-frame");
@@ -330,6 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    // Закрытие лайтбокса
     if (lightboxClose && lightbox) {
       lightboxClose.addEventListener("click", () => lightbox.close());
       lightbox.addEventListener("click", (e) => {
@@ -337,6 +363,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    // GSAP-появление карточек при загрузке
     if (window.gsap) {
       gsap.from(".work-slot", {
         opacity: 0,
@@ -348,7 +375,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // ----- Копирование контактов -----
+  // ===== КОПИРОВАНИЕ КОНТАКТОВ =====
+  // Клик по тексту контакта копирует его в буфер и меняет подпись на «Скопировано!»
   function initCopy() {
     document.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
@@ -365,7 +393,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ----- Форма связи -----
+  // ===== ФОРМА СВЯЗИ =====
+  // Проверяем обязательные поля и выводим сообщение в formStatus
   function initContactForm() {
     const orderForm = document.getElementById("orderForm");
     const formStatus = document.getElementById("formStatus");
@@ -391,7 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ----- Запуск -----
+  // ===== ЗАПУСК =====
   initBurger();
   initPricing();
   initOrderForm();
